@@ -1,0 +1,2 @@
+"""Configurazione e primitive condivise."""
+
