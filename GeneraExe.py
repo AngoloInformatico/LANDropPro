@@ -10,8 +10,10 @@ distribuibile viene aggiornato in dist/LANDropPro.exe.
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -26,6 +28,41 @@ OUTPUT_ROOT = ROOT / "dist"
 ENTRY_POINT = ROOT / "backend" / "app" / "main.py"
 ICON_FILE = ROOT / "assets" / "icons" / "landrop-pro.ico"
 APP_ASSETS = ROOT / "backend" / "app" / "assets"
+
+
+def verify_release_version() -> str:
+    """Interrompe la build se i file di release non hanno la stessa versione."""
+    expected = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+
+    def match(relative_path: str, pattern: str) -> str:
+        content = (ROOT / relative_path).read_text(encoding="utf-8")
+        result = re.search(pattern, content, re.MULTILINE)
+        if not result:
+            raise SystemExit(f"Versione non trovata in {relative_path}.")
+        return result.group(1)
+
+    package = json.loads((FRONTEND_ROOT / "package.json").read_text(encoding="utf-8"))
+    package_lock = json.loads((FRONTEND_ROOT / "package-lock.json").read_text(encoding="utf-8"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    changelog = (ROOT / "docs" / "changelog.md").read_text(encoding="utf-8")
+    found = {
+        match("pyproject.toml", r'^version = "([^"]+)"'),
+        match("backend/app/core/config.py", r'^    version: str = "([^"]+)"'),
+        match("backend/app/desktop.py", r"AlexLignola\.LANDropPro\.(\d+\.\d+\.\d+)"),
+        package["version"],
+        package_lock["version"],
+        package_lock["packages"][""]["version"],
+    }
+    if found != {expected}:
+        raise SystemExit(
+            f"Versioni non allineate: attesa {expected}, trovate {', '.join(sorted(found))}. "
+            "Esegui scripts/bump-version.ps1 prima della build."
+        )
+    if f"versione-{expected}-6858e8" not in readme or f"Versione attuale: {expected}" not in readme:
+        raise SystemExit(f"README non allineato alla versione {expected}.")
+    if not re.search(rf"^## {re.escape(expected)}\b", changelog, re.MULTILINE):
+        raise SystemExit(f"Changelog non allineato alla versione {expected}.")
+    return expected
 
 
 def run(command: list[str], *, cwd: Path = ROOT) -> None:
@@ -116,7 +153,8 @@ def build_executable() -> Path:
 
 def main() -> int:
     ensure_windows()
-    print("LANDrop Pro — generazione eseguibile Windows")
+    version = verify_release_version()
+    print(f"LANDrop Pro {version} — generazione eseguibile Windows")
     ensure_frontend()
     ensure_pyinstaller()
     executable = build_executable()

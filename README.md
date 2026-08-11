@@ -1,17 +1,31 @@
 # LANDrop Pro
 
-![Versione](https://img.shields.io/badge/versione-1.0.1-6858e8)
+![Versione](https://img.shields.io/badge/versione-1.1.0-6858e8)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 ![Python](https://img.shields.io/badge/Python-%E2%89%A53.12-3776AB)
 ![Licenza](https://img.shields.io/badge/licenza-GPL--3.0-545b68)
 
-**Versione attuale: 1.0.1 (MVP) — Created by Alex Lignola**
+**Versione attuale: 1.1.0 — Created by Alex Lignola**
 
 LANDrop Pro è soggetto ad aggiornamenti continui per migliorarne caratteristiche, stabilità e facilità d'uso.
 
 LANDrop Pro trasferisce file e cartelle direttamente tra dispositivi collegati alla stessa rete locale, senza account, cloud o server esterni.
 
-![Interfaccia di LANDrop Pro](Screenshot/Screenshot.png)
+## Visualizzazioni server
+
+### Dashboard server web — tema chiaro
+
+La pagina di amministrazione consente di configurare le cartelle di ricezione e condivisione, il PIN client e gli indirizzi di rete.
+
+![Dashboard server web di LANDrop Pro, tema chiaro](Screenshot/Server-Web.png)
+
+### Console server Python — Windows
+
+La console desktop controlla avvio e arresto del server, URL locale, porta e accesso alle impostazioni.
+
+<p align="center">
+  <img src="Screenshot/Server-Python.png" alt="Console server Python di LANDrop Pro su Windows" width="656">
+</p>
 
 ## Visualizzazioni della pagina client
 
@@ -106,6 +120,16 @@ dist/LANDropPro.exe
 ```
 
 Puoi rieseguire `GeneraExe.py` dopo ogni aggiornamento del progetto. I dettagli sono disponibili in [Creazione EXE Windows](docs/windows-exe.md).
+
+## Avanzamento della versione
+
+Ogni aggiornamento destinato a una nuova release deve aumentare la versione semantica prima della build:
+
+```powershell
+./scripts/bump-version.ps1 -Version 1.1.1
+```
+
+Lo script aggiorna `VERSION`, backend, frontend, package lock, metadati Windows e README. `scripts/verify-repository.ps1` e i test impediscono una release quando le versioni non sono allineate.
 
 ## Configurazione
 

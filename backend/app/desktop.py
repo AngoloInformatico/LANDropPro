@@ -49,7 +49,7 @@ def _set_windows_app_id() -> None:
     if sys.platform == "win32":
         try:
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
-                "AlexLignola.LANDropPro.1.0.1"
+                "AlexLignola.LANDropPro.1.1.0"
             )
         except (AttributeError, OSError):
             pass

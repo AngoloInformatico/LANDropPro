@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "landrop-pro"
-version = "1.0.1"
+version = "1.1.0"
 description = "Trasferimento locale di file e cartelle via browser"
 readme = "README.md"
 requires-python = ">=3.12"

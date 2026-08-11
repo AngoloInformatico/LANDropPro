@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 — 2026-08-11
+
+- trasferimento bidirezionale con browser dei file condivisi e download cartelle ZIP;
+- PIN configurabile dalla dashboard e sessioni client temporanee;
+- cartelle server separate per ricezione e condivisione;
+- selettore cartella portato in primo piano;
+- nuove visualizzazioni client e server nella documentazione.
+
 ## 1.0.1 (MVP) — 2026-08-10
 
 - Separazione automatica tra dashboard del PC server e pagina di invio dei client.
