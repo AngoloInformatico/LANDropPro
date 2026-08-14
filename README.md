@@ -13,7 +13,7 @@ LANDrop Pro trasferisce file e cartelle direttamente tra dispositivi collegati a
 
 ## Visualizzazioni server
 
-### Dashboard server web — tema chiaro
+### Dashboard server web — tema scuro
 
 La pagina di amministrazione consente di configurare le cartelle di ricezione e condivisione, il PIN client e gli indirizzi di rete.
 
