@@ -18,7 +18,7 @@ def test_release_version_is_consistent():
 
     assert re.search(r'^version = "([^"]+)"', pyproject, re.MULTILINE).group(1) == expected
     assert re.search(r'^    version: str = "([^"]+)"', config, re.MULTILINE).group(1) == expected
-    assert re.search(r"AlexLignola\.LANDropPro\.(\d+\.\d+\.\d+)", desktop).group(1) == expected
+    assert re.search(r"LANDropPro\.Desktop\.(\d+\.\d+\.\d+)", desktop).group(1) == expected
     assert package["version"] == expected
     assert package_lock["version"] == expected
     assert package_lock["packages"][""]["version"] == expected

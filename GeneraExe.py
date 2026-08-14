@@ -48,7 +48,7 @@ def verify_release_version() -> str:
     found = {
         match("pyproject.toml", r'^version = "([^"]+)"'),
         match("backend/app/core/config.py", r'^    version: str = "([^"]+)"'),
-        match("backend/app/desktop.py", r"AlexLignola\.LANDropPro\.(\d+\.\d+\.\d+)"),
+        match("backend/app/desktop.py", r"LANDropPro\.Desktop\.(\d+\.\d+\.\d+)"),
         package["version"],
         package_lock["version"],
         package_lock["packages"][""]["version"],

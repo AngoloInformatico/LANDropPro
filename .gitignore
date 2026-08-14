@@ -1,5 +1,6 @@
 Codex_Work/
 Codex_Readme.md
+output/
 .env
 .env.*
 !.env.example
@@ -9,7 +10,10 @@ __pycache__/
 node_modules/
 frontend/dist/
 build/
+dist/
 received/
+shared/*
+!shared/.gitkeep
 *.log
 *.sqlite3
 *.db
@@ -18,5 +22,12 @@ received/
 venv/
 .coverage
 htmlcov/
+coverage.xml
+*.spec
+*.exe
+*.msi
+*.zip
+npm-debug.log*
 .DS_Store
 Thumbs.db
+desktop.ini

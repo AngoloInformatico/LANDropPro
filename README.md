@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-%E2%89%A53.12-3776AB)
 ![Licenza](https://img.shields.io/badge/licenza-GPL--3.0-545b68)
 
-**Versione attuale: 1.1.0 — Created by Alex Lignola**
+**Versione attuale: 1.1.0**
 
 LANDrop Pro è soggetto ad aggiornamenti continui per migliorarne caratteristiche, stabilità e facilità d'uso.
 
@@ -162,8 +162,8 @@ Le impostazioni cambiate dalla dashboard server vengono conservate in `.landrop-
 
 Documentazione aggiuntiva: [installazione](docs/installation.md), [architettura](docs/architecture.md), [API](docs/api.md), [sicurezza](docs/security.md), [prestazioni](docs/performance.md) e [test](docs/testing.md).
 
-## Licenza e autore
+## Licenza e copyright
 
-Copyright 2026 Alex Lignola — [Angolo Informatico](https://www.youtube.com/@AngoloInformatico).
+Copyright 2026 Alex Lignola.
 
 LANDrop Pro è distribuito secondo la **GNU General Public License Version 3, 29 June 2007**. Consulta il file [LICENSE](LICENSE).

@@ -9,7 +9,6 @@ description = "Trasferimento locale di file e cartelle via browser"
 readme = "README.md"
 requires-python = ">=3.12"
 license = {file = "LICENSE"}
-authors = [{name = "Alex Lignola"}]
 dependencies = [
   "fastapi>=0.115,<1",
   "uvicorn[standard]>=0.32,<1",

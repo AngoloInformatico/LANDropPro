@@ -231,7 +231,7 @@ function Shell({ status, theme, setTheme, children }) {
       <div className="header-right"><span className="online"><i />{roleText}</span><button className="theme" aria-label="Cambia tema" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>◐</button></div>
     </header>
     {children}
-    <footer className="bottom"><a className="copyright-link" href="https://www.youtube.com/@AngoloInformatico" target="_blank" rel="noreferrer">LANDrop Pro · Copyright 2026 Alex Lignola</a><span>Windows · Linux · Android · iOS</span></footer>
+    <footer className="bottom"><span className="copyright-link">LANDrop Pro · Copyright 2026 Alex Lignola</span><span>Windows · Linux · Android · iOS</span></footer>
   </div>
 }
 

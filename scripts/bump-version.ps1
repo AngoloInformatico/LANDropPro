@@ -29,7 +29,7 @@ if ([version]$Version -le [version]$current) {
 
 Update-TextFile 'pyproject.toml' '(?m)^version = "[^"]+"' "version = `"$Version`""
 Update-TextFile 'backend/app/core/config.py' '(?m)^    version: str = "[^"]+"' "    version: str = `"$Version`""
-Update-TextFile 'backend/app/desktop.py' 'AlexLignola\.LANDropPro\.\d+\.\d+\.\d+' "AlexLignola.LANDropPro.$Version"
+Update-TextFile 'backend/app/desktop.py' 'LANDropPro\.Desktop\.\d+\.\d+\.\d+' "LANDropPro.Desktop.$Version"
 Update-TextFile 'frontend/package.json' '(?m)^(  "version": ")[^"]+' "`${1}$Version"
 Update-TextFile 'frontend/package-lock.json' '(?s)^(\{\s*"name": "landrop-pro-client",\s*"version": ")[^"]+' "`${1}$Version"
 Update-TextFile 'frontend/package-lock.json' '(?s)("": \{\s*"name": "landrop-pro-client",\s*"version": ")[^"]+' "`${1}$Version"
