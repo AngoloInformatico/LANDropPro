@@ -1,0 +1,8 @@
+{
+  "extraPaths": ["backend"],
+  "pythonVersion": "3.13",
+  "pythonPlatform": "Windows",
+  "include": ["backend"],
+  "reportMissingImports": "none",
+  "reportMissingModuleSource": "none"
+}

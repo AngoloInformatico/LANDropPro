@@ -98,3 +98,81 @@ def test_shared_files_reject_path_traversal(tmp_path):
     with TestClient(app) as client:
         response = client.get("/api/files/download", params={"path": "../segreto.txt"})
     assert response.status_code == 404
+
+
+def test_docker_directory_browser_is_confined_and_can_create_folders(tmp_path):
+    from app.core.config import settings
+
+    previous_root = settings.directory_root
+    previous_remote_admin = settings.allow_remote_admin
+    settings.directory_root = tmp_path
+    settings.allow_remote_admin = True
+    (tmp_path / "Esistente").mkdir()
+    try:
+        with TestClient(app) as client:
+            listing = client.get("/api/config/directories")
+            assert listing.status_code == 200
+            assert listing.json()["absolute_path"] == str(tmp_path)
+            assert [entry["name"] for entry in listing.json()["entries"]] == ["Esistente"]
+
+            created = client.post(
+                "/api/config/directories",
+                json={"path": "", "name": "LANDrop-Ricevuti"},
+            )
+            assert created.status_code == 200
+            assert (tmp_path / "LANDrop-Ricevuti").is_dir()
+
+            traversal = client.get("/api/config/directories", params={"path": "../"})
+            assert traversal.status_code == 400
+    finally:
+        settings.directory_root = previous_root
+        settings.allow_remote_admin = previous_remote_admin
+
+
+def test_docker_destination_cannot_escape_configured_root(tmp_path):
+    from app.core.config import settings
+
+    previous_root = settings.directory_root
+    previous_remote_admin = settings.allow_remote_admin
+    settings.directory_root = tmp_path / "downloads"
+    settings.allow_remote_admin = True
+    settings.directory_root.mkdir()
+    try:
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/config/destination",
+                json={"path": str(tmp_path / "fuori")},
+            )
+        assert response.status_code == 400
+        assert "area autorizzata" in response.json()["detail"]
+    finally:
+        settings.directory_root = previous_root
+        settings.allow_remote_admin = previous_remote_admin
+
+
+def test_docker_status_uses_the_url_seen_by_the_browser(tmp_path):
+    from app.core.config import settings
+    from app.services.transfers import manager
+
+    previous_root = settings.directory_root
+    previous_public_url = settings.public_url
+    previous_destination = manager.destination
+    settings.directory_root = tmp_path
+    settings.public_url = None
+    manager.set_destination(tmp_path)
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/status", headers={"host": "192.168.1.2:8766"})
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["public_url"] == "http://192.168.1.2:8766"
+        assert payload["public_port"] == 8766
+        assert payload["addresses"] == [{
+            "interface": "Accesso al server",
+            "ip": "192.168.1.2",
+            "url": "http://192.168.1.2:8766",
+        }]
+    finally:
+        settings.directory_root = previous_root
+        settings.public_url = previous_public_url
+        manager.set_destination(previous_destination)

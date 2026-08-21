@@ -10,25 +10,43 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     app_name: str = "LANDrop Pro"
-    version: str = "1.1.0"
+    version: str = "1.2.0"
     host: str = "0.0.0.0"
     port: int = 8765
     destination: Path = Path.home() / "LANDrop"
     download_directory: Path = Path.home() / "LANDrop Shared"
+    directory_root: Path | None = None
+    public_url: str | None = None
     pin: str | None = None
     require_approval: bool = False
     checksum_enabled: bool = True
     max_concurrent_transfers: int = 2
     chunk_size: int = 1024 * 1024
     session_ttl_minutes: int = 30
+    allow_remote_admin: bool = False
     model_config = SettingsConfigDict(
         env_file=".env",
         env_prefix="LANDROP_",
         extra="ignore",
     )
 
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        # Se gira dentro Docker o se impostato via env, abilita la gestione server remota
+        if os.path.exists("/.dockerenv") or os.environ.get("LANDROP_CONFIG_FILE"):
+            self.allow_remote_admin = True
+
 
 settings = Settings()
+
+
+def is_within_directory_root(path: Path) -> bool:
+    """Verifica il confinamento nella radice esposta al container, quando configurata."""
+    if settings.directory_root is None:
+        return True
+    root = settings.directory_root.expanduser().resolve()
+    candidate = path.expanduser().resolve()
+    return candidate == root or root in candidate.parents
 
 
 def preferences_path() -> Path:
@@ -49,9 +67,13 @@ def load_preferences() -> None:
     except (OSError, ValueError, TypeError):
         return
     if isinstance(data.get("destination"), str):
-        settings.destination = Path(data["destination"])
+        destination = Path(data["destination"])
+        if is_within_directory_root(destination):
+            settings.destination = destination
     if isinstance(data.get("download_directory"), str):
-        settings.download_directory = Path(data["download_directory"])
+        download_directory = Path(data["download_directory"])
+        if is_within_directory_root(download_directory):
+            settings.download_directory = download_directory
     if isinstance(data.get("pin"), str):
         settings.pin = data["pin"] or None
 

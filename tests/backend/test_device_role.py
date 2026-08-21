@@ -32,3 +32,10 @@ def test_remote_lan_request_is_a_client_device():
 
 def test_ipv4_mapped_loopback_is_normalized():
     assert _client_ip(request_from("::ffff:127.0.0.1")) == "127.0.0.1"
+
+
+def test_allow_remote_admin_enables_server_role_for_remote_ip(monkeypatch):
+    from app.core.config import settings
+    monkeypatch.setattr(settings, "allow_remote_admin", True)
+    request = request_from("192.168.1.100")
+    assert _is_server_request(request) is True

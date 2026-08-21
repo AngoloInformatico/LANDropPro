@@ -1,0 +1,34 @@
+name: landrop-pro
+
+services:
+  landrop-pro:
+    # Usa l'immagine precompilata inclusa nella cartella Docker/
+    # Per compilare dai sorgenti, utilizzare in alternativa:
+    #   build:
+    #     context: ..
+    #     dockerfile: Docker/Dockerfile
+    image: landrop-pro:latest
+    container_name: landrop-pro
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    environment:
+      - LANDROP_PORT=8765
+      - LANDROP_ALLOW_REMOTE_ADMIN=true
+      - LANDROP_DIRECTORY_ROOT=/zimaos/downloads
+      - LANDROP_DESTINATION=/zimaos/downloads/LANDrop-Ricevuti
+      - LANDROP_DOWNLOAD_DIRECTORY=/zimaos/downloads/LANDrop-Condivisi
+      - LANDROP_CONFIG_FILE=/app/data/settings.json
+      # Rimuovere il commento dalle righe necessarie per impostare altre opzioni
+      # - LANDROP_PIN=1234
+      # - LANDROP_REQUIRE_APPROVAL=false
+      # - LANDROP_MAX_CONCURRENT_TRANSFERS=2
+    volumes:
+      # ZimaOS: espone soltanto la cartella /DATA/downloads.
+      # Le sottocartelle si scelgono e si creano dalla dashboard LANDrop Pro.
+      - /DATA/downloads:/zimaos/downloads
+      - landrop_data:/app/data
+
+volumes:
+  landrop_data:
+    driver: local

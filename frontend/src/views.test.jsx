@@ -1,7 +1,7 @@
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { ClientPage, ServerPage } from './main'
+import { ClientPage, DirectoryPicker, ServerPage, initialViewMode } from './main'
 
 const status = {
   port: 8765,
@@ -11,9 +11,23 @@ const status = {
   pin_required: false,
   authorized: true,
   download_directory: 'C:/LANDrop Shared',
+  public_url: 'http://192.168.1.10:8766',
+  public_port: 8766,
 }
 
 describe('viste per ruolo dispositivo', () => {
+  it('apre direttamente la vista client sui dispositivi mobili', () => {
+    expect(initialViewMode('', 'Mozilla/5.0 (Linux; Android 15; Mobile)', false)).toBe('client')
+    expect(initialViewMode('', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)', false)).toBe('client')
+    expect(initialViewMode('', 'Mozilla/5.0 (X11; Linux x86_64)', true)).toBe('client')
+  })
+
+  it('mantiene la dashboard sui PC e rispetta la vista richiesta nel collegamento', () => {
+    expect(initialViewMode('', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', false)).toBe('auto')
+    expect(initialViewMode('?view=server', 'Mozilla/5.0 (iPhone)', true)).toBe('server')
+    expect(initialViewMode('?view=client', 'Mozilla/5.0 (Windows NT 10.0)', false)).toBe('client')
+  })
+
   it('mostra al client soltanto i controlli di invio', () => {
     const html = renderToStaticMarkup(<ClientPage
       status={status}
@@ -44,7 +58,8 @@ describe('viste per ruolo dispositivo', () => {
     expect(html).toContain('IMPOSTAZIONI SERVER')
     expect(html).toContain('Scegli cartella')
     expect(html).toContain('FILE DISPONIBILI PER I CLIENT')
-    expect(html).toContain('PIN PAGINA CLIENT')
+    expect(html).toContain('PIN / PASSWORD SERVER')
+    expect(html).toContain('http://192.168.1.10:8766')
     expect(html).not.toContain('INVIA FILE')
     expect(html).not.toContain('Cosa vuoi inviare?')
   })
@@ -70,5 +85,12 @@ describe('viste per ruolo dispositivo', () => {
     expect(html).toContain('Pagina protetta')
     expect(html).not.toContain('INVIA FILE')
     expect(html).not.toContain('RICEVI FILE')
+  })
+
+  it('mostra il selettore confinato delle cartelle Docker', () => {
+    const html = renderToStaticMarkup(<DirectoryPicker mode="destination" onClose={() => {}} onSelect={() => {}} />)
+    expect(html).toContain('CARTELLE DEL SERVER ZIMAOS')
+    expect(html).toContain('Crea cartella')
+    expect(html).toContain('Usa questa cartella')
   })
 })

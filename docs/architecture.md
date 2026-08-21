@@ -4,6 +4,8 @@ Il backend FastAPI espone API HTTP e WebSocket. `TransferManager` mantiene in me
 
 Il frontend React/Vite è una webapp separata: in sviluppo usa il proxy Vite verso `127.0.0.1:8765`; in produzione `npm run build` produce `frontend/dist`. `backend/app/static` è un fallback informativo quando la build non è presente.
 
+Nel container Docker, `LANDROP_DIRECTORY_ROOT` definisce l'unica radice esplorabile dalla dashboard. Il browser web elenca e crea esclusivamente sottocartelle confinate in questa radice; percorsi esterni e collegamenti simbolici non vengono esposti. Il selettore nativo rimane disponibile nella versione desktop.
+
 Non è previsto un database: trasferimenti e autorizzazioni sono locali e temporanei. Le preferenze della dashboard (cartelle e PIN) sono conservate in un piccolo file JSON locale.
 
 ## Ruoli dell'interfaccia

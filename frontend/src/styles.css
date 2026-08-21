@@ -303,6 +303,16 @@ nav button.selected { color: #4f42c7; background: #e9e6ff; box-shadow: inset 0 0
 .browser-error { color: #c34561; }
 .file-browser > footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; color: var(--muted); border-top: 1px solid var(--line); font-size: 11px; }
 .file-browser > footer button { padding: 8px 13px; color: #fff; background: var(--primary); border-radius: 8px; font-size: 11px; font-weight: 800; }
+.directory-picker { grid-template-rows: auto auto minmax(180px, 1fr) auto auto; }
+.directory-entry .entry-open { cursor: pointer; }
+.directory-create { display: flex; gap: 8px; padding: 12px 20px; background: var(--soft); border-top: 1px solid var(--line); }
+.directory-create input { flex: 1; min-width: 0; padding: 9px 11px; color: var(--ink); background: var(--card-solid); border: 1px solid var(--line); border-radius: 8px; }
+.directory-create button { flex: none; padding: 9px 12px; color: #fff; background: var(--primary); border-radius: 8px; font-size: 11px; font-weight: 800; }
+.directory-create button:disabled, .directory-picker button:disabled { cursor: not-allowed; opacity: .55; }
+.directory-picker > footer { gap: 12px; }
+.directory-picker > footer > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.directory-picker > footer > div { display: flex; flex: none; gap: 7px; }
+.directory-picker > footer .picker-cancel { color: var(--muted); background: var(--soft); border: 1px solid var(--line); }
 
 .bottom { display: flex; justify-content: space-between; align-items: center; padding: 9px 0 10px; color: #98a2b6; font-size: 11px; }
 .bottom span { color: #7d899f; }
@@ -361,6 +371,9 @@ nav button.selected { color: #4f42c7; background: #e9e6ff; box-shadow: inset 0 0
   .file-browser-backdrop { padding: 8px; }
   .file-browser { max-height: calc(100vh - 16px); }
   .browser-entry > a span { display: none; }
+  .directory-create { flex-direction: column; padding: 10px 12px; }
+  .directory-picker > footer { align-items: stretch; flex-direction: column; }
+  .directory-picker > footer > div { display: grid; grid-template-columns: 1fr 1fr; }
   .bottom { flex-direction: column; gap: 6px; padding: 17px 0; }
 }
 

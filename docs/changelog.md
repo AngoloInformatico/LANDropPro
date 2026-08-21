@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-08-21
+
+- supporto Docker ufficiale con immagine precompilata `landrop-pro.tar` (~87 MB), inclusa nella cartella `Docker/` e separata dal codice sorgente dell'applicazione;
+- guida di installazione Docker per ZimaOS, CasaOS, Dockge e Docker Desktop;
+- docker-compose YAML pronto all'uso con volumi persistenti e variabili d'ambiente;
+- `LANDROP_ALLOW_REMOTE_ADMIN=true` automatico all'interno del container;
+- selettore web confinato a `/zimaos/downloads` per creare e scegliere dalla dashboard le cartelle ricevute e condivise;
+- apertura automatica della schermata client su smartphone e tablet, anche quando l'amministrazione remota Docker è attiva;
+- indirizzo pubblico Docker ricavato dall'accesso del browser, senza mostrare l'IP interno del container nei collegamenti e nel QR Code;
+- nuovo file `docs/docker-install.md` con istruzioni passo-passo.
+
 ## 1.1.0 — 2026-08-11
 
 - trasferimento bidirezionale con browser dei file condivisi e download cartelle ZIP;
